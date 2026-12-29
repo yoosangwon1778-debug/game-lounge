@@ -1,0 +1,93 @@
+/* 라운지, 방, 전적처럼 새로 생긴 화면의 모양. 게임 판의 모양은 styles.css에 있어요 */
+a { color: inherit; }
+
+.nav { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; font-size: 16px; color: var(--mute); }
+.nav a, .nav button {
+  color: inherit; text-decoration: none; background: none; border: 0; padding: 6px 0; cursor: pointer; font-size: 16px;
+}
+.nav a:hover, .nav button:hover, .nav a.active { color: var(--paper); }
+.nav-user { margin-left: auto; display: flex; align-items: center; gap: 16px; min-width: 0; }
+.nav-name { color: var(--paper); max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.show { display: contents; }
+.lounge h1, .page h1 { font-size: clamp(48px, 5vw, 76px); line-height: 1.05; word-break: keep-all; }
+.sub { word-break: keep-all; }
+
+.button {
+  display: inline-block; font-size: 19px; border-radius: 999px; padding: 15px 30px; text-decoration: none;
+  border: 1px solid rgba(238, 241, 234, .35); color: var(--paper);
+}
+.button:hover { border-color: var(--paper); }
+.button.primary { background: var(--paper); color: #1f1e1d; border-color: var(--paper); }
+.actions button.danger { background: var(--shu); border-color: var(--shu); color: #fff; }
+.note { margin-top: 18px; color: var(--mute); font-size: 16px; line-height: 1.6; word-break: keep-all; }
+.note a { color: var(--paper); text-underline-offset: 4px; }
+
+/* 입력 칸: 판의 줄처럼 밑줄 하나만 그어요 */
+.enter { margin-top: 28px; }
+.field label { display: block; font-size: 15px; color: var(--mute); }
+.field input {
+  width: 100%; font: inherit; font-size: 21px; color: var(--paper); background: transparent;
+  border: 0; border-bottom: 1px solid rgba(238, 241, 234, .4); border-radius: 0; padding: 8px 0 10px;
+}
+.field input:focus { outline: none; border-bottom-color: var(--paper); box-shadow: 0 1px 0 var(--paper); }
+.field input[aria-invalid="true"] { border-bottom-color: #ee7d69; }
+.field-error { margin-top: 8px; color: #f39b8a; font-size: 15px; word-break: keep-all; }
+.account { display: grid; gap: 24px; margin-top: 36px; }
+.account .actions { margin-top: 4px; }
+
+.practice { margin-top: auto; padding-top: 40px; }
+.practice h2 { font-size: 15px; font-weight: 400; color: var(--mute); }
+.practice ul { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.practice a { font-family: "Song Myung", serif; font-size: 28px; text-decoration: none; }
+.practice a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--shu); text-underline-offset: 7px; }
+
+/* 방 */
+.player .stone.any { background: linear-gradient(90deg, #161616 50%, #efede6 50%); box-shadow: 0 3px 4px rgba(0, 0, 0, .4); }
+.player .stone.none { border: 1px dashed rgba(238, 241, 234, .4); }
+.pname { overflow-wrap: anywhere; }
+.room .clock { font-size: 30px; color: var(--paper); }
+.room .clock.low { color: #f3705a; }
+.result.compact { min-height: 0; }
+.invite-link { display: flex; gap: 10px; margin-top: 18px; }
+.invite-link input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--paper); text-overflow: ellipsis;
+  background: rgba(0, 0, 0, .25); border: 1px solid var(--line-soft); border-radius: 8px; padding: 12px 14px;
+}
+.invite-link button {
+  flex: none; font-size: 16px; padding: 12px 18px; border-radius: 8px; border: 0; cursor: pointer;
+  background: var(--paper); color: #1f1e1d;
+}
+
+/* 판이 없는 화면 */
+.page { max-width: 760px; margin: 0 auto; padding: 46px clamp(20px, 4vw, 40px) 80px; }
+.page.narrow { max-width: 480px; }
+.record { margin-top: 18px; font-size: 25px; line-height: 1.5; word-break: keep-all; }
+.matches { list-style: none; padding: 0; margin-top: 36px; border-top: 1px solid var(--line-soft); }
+.matches li { border-bottom: 1px solid var(--line-soft); }
+.matches a {
+  display: grid; grid-template-columns: 44px minmax(0, 10em) minmax(0, 1fr) auto; align-items: center; gap: 4px 18px;
+  padding: 16px 6px; text-decoration: none;
+}
+.matches a:hover { background: rgba(255, 255, 255, .04); }
+.matches b { font-family: "Song Myung", serif; font-weight: 400; font-size: 30px; color: var(--mute); }
+.matches b.win { color: #ee5f47; }
+.matches .who { font-size: 19px; overflow-wrap: anywhere; }
+.matches .who i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 9px; }
+.matches .who i.b { background: #0b0b0b; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.matches .who i.w { background: #efede6; }
+.matches .how { color: var(--mute); font-size: 15px; word-break: keep-all; }
+.matches .when { color: var(--mute); font-size: 14px; line-height: 1.5; text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .practice { margin-top: 0; }
+  .enter { margin-top: 4px; }
+  .lounge h1, .page h1 { font-size: 46px; }
+  .nav { margin-bottom: 18px; }
+  .page { padding-top: 24px; }
+  .matches a { grid-template-columns: 36px minmax(0, 1fr) auto; }
+  .matches .how { grid-column: 2; grid-row: 2; }
+  .matches .when { grid-column: 3; grid-row: 1 / 3; }
+  /* 좁은 화면의 라운지는 판보다 할 일을 먼저 보여 줘요 */
+  .app.lounge { grid-template-areas: "head" "side" "board"; }
+}

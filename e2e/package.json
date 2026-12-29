@@ -1,0 +1,11 @@
+{
+  "name": "game-lounge-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node two-players.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
